@@ -1,0 +1,104 @@
+"""
+Modern Digital Clock using Python & Tkinter
+Author: Vasudha Saxena
+"""
+
+import tkinter as tk
+from datetime import datetime
+
+# ---------------- WINDOW ---------------- #
+
+root = tk.Tk()
+root.title("Digital Clock")
+root.geometry("500x350")
+root.configure(bg="#121212")
+root.resizable(False, False)
+
+# ---------------- COLORS ---------------- #
+
+BG = "#121212"
+FG = "white"
+DATE_COLOR = "#cfcfcf"
+NAME_COLOR = "#8a8a8a"
+
+# ---------------- TITLE ---------------- #
+
+title = tk.Label(
+    root,
+    text="DIGITAL CLOCK",
+    font=("Georgia", 20, "bold"),
+    fg="white",
+    bg=BG
+)
+
+title.pack(pady=(20, 10))
+
+# ---------------- TIME ---------------- #
+
+time_label = tk.Label(
+    root,
+    text="00:00:00",
+    font=("Georgia", 54, "bold"),
+    fg=FG,
+    bg=BG
+)
+
+time_label.pack()
+
+# ---------------- DAY ---------------- #
+
+day_label = tk.Label(
+    root,
+    text="Thursday",
+    font=("Georgia", 18),
+    fg=DATE_COLOR,
+    bg=BG
+)
+
+day_label.pack(pady=(18, 2))
+
+# ---------------- DATE ---------------- #
+
+date_label = tk.Label(
+    root,
+    text="26 June 2026",
+    font=("Georgia", 16),
+    fg=DATE_COLOR,
+    bg=BG
+)
+
+date_label.pack()
+
+# ---------------- FOOTER ---------------- #
+
+footer = tk.Label(
+    root,
+    text="Developed by Vasudha Saxena",
+    font=("Georgia", 10),
+    fg=NAME_COLOR,
+    bg=BG
+)
+
+footer.pack(side="bottom", pady=20)
+
+# ---------------- UPDATE FUNCTION ---------------- #
+
+def update_clock():
+
+    now = datetime.now()
+
+    current_time = now.strftime("%H:%M:%S")
+    current_day = now.strftime("%A")
+    current_date = now.strftime("%d %B %Y")
+
+    time_label.config(text=current_time)
+    day_label.config(text=current_day)
+    date_label.config(text=current_date)
+
+    root.after(1000, update_clock)
+
+# ---------------- START ---------------- #
+
+update_clock()
+
+root.mainloop()
